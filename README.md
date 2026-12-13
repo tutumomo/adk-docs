@@ -1,10 +1,19 @@
 # Agent Development Kit (ADK)
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/google-adk)](https://pypi.org/project/google-adk/)
+[![NPM Version](https://img.shields.io/npm/v/@google/adk)](https://www.npmjs.com/package/@google/adk)
+[![Go Doc](https://img.shields.io/badge/Go%20Package-Doc-blue.svg)](https://pkg.go.dev/google.golang.org/adk/v2)
+[![Maven Central Java](https://img.shields.io/maven-central/v/com.google.adk/google-adk)](https://search.maven.org/artifact/com.google.adk/google-adk)
+[![Maven Central Kotlin](https://img.shields.io/maven-central/v/com.google.adk/google-adk-kotlin-core)](https://search.maven.org/artifact/com.google.adk/google-adk-kotlin-core)
 
-<img src="docs/assets/agent-development-kit.png" alt="Agent Development Kit Logo" width="150">
+<html>
+  <h2 align="center">
+    <img src="docs/assets/agent-development-kit.png" width="150"/>
+  </h2>
+</html>
 
-**An open-source, code-first Python toolkit for building, evaluating, and
+**An open-source, code-first toolkit for building, evaluating, and
 deploying sophisticated AI agents with flexibility and control.**
 
 Agent Development Kit (ADK) is a flexible and modular framework for **developing
@@ -24,43 +33,64 @@ from simple tasks to complex workflows.
   capabilities, all for tight integration with the Google ecosystem.
 
 - **Code-First Development**: Define agent logic, tools, and orchestration
-  directly in Python for ultimate flexibility, testability, and versioning.
+  directly for ultimate flexibility, testability, and versioning.
 
 - **Modular Multi-Agent Systems**: Design scalable applications by composing
   multiple specialized agents into flexible hierarchies.
 
-- **Deploy Anywhere**: Easily containerize and deploy agents on Cloud Run or
-  scale seamlessly with Vertex AI Agent Engine.
+- **Tracing and Monitoring**: Built-in agent observability for debugging and optimizing
+  workflows.
 
-## 🚀 Installation
+- **Deploy Anywhere**: Easily containerize and deploy agents on Cloud Run or GKE, or
+  scale seamlessly with Agent Runtime.
 
-You can install ADK using `pip`:
+## 🚀 Usage
 
-```bash
-pip install google-adk
-```
+You can use Agent Development Kit (ADK) with your preferred language:
+
+- **[Get started with ADK Python](https://adk.dev/get-started/python/)**
+
+- **[Get started with ADK TypeScript](https://adk.dev/get-started/typescript/)**
+
+- **[Get started with ADK Go](https://adk.dev/get-started/go/)**
+
+- **[Get started with ADK Java](https://adk.dev/get-started/java/)**
+
+- **[Get started with ADK Kotlin](https://adk.dev/get-started/kotlin/)**
 
 ## 📚 Documentation
 
 Explore the full documentation for detailed guides on building, evaluating, and
 deploying agents:
 
-* **[Documentation](https://google.github.io/adk-docs)**
+- **[Documentation](https://adk.dev)**
+
+## ✨ Coding with AI
+
+Accelerate your ADK agent development workflow with AI-assisted coding. ADK
+provides optimized documentation context compatible with AI code editors:
+
+- **[llms.txt](https://adk.dev/llms.txt)**: A structured index
+  of ADK documentation, designed to help LLMs navigate and locate specific
+  topics and guides.
+- **[llms-full.txt](https://adk.dev/llms-full.txt)**: The
+  comprehensive documentation reference, ideal for complex implementations or
+  models with large context windows.
+
+You can also visit our **[Coding with
+AI](https://adk.dev/tutorials/coding-with-ai/)** guide for instructions on using
+these files with AI coding tools via MCP servers.
 
 ## 🤝 Contributing
 
 We welcome contributions from the community! Whether it's bug reports, feature
 requests, documentation improvements, or code contributions, please see our
-[**Contributing Guidelines**](./CONTRIBUTING.md) to get started.
+**[Contributing Guidelines](./CONTRIBUTING.md)** to get started.
 
 ## 📄 License
 
 This project is licensed under the Apache 2.0 License - see the
-[LICENSE](LICENSE) file for details.
-
-## Preview
-
-This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://cloud.google.com/terms/service-terms#1). Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products?hl=en#product-launch-stages).
+**[LICENSE](LICENSE)** file for details.
 
 ---
 

@@ -1,3 +1,19 @@
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import asyncio
+
 from google.adk.agents import LlmAgent
 from google.adk.runners import Runner
 from typing import Optional
@@ -7,12 +23,12 @@ from google.adk.tools import FunctionTool
 from google.adk.tools.tool_context import ToolContext
 from google.adk.tools.base_tool import BaseTool
 from typing import Dict, Any
-from copy import copy
+from copy import deepcopy
 
 GEMINI_2_FLASH="gemini-2.0-flash"
 
 # --- Define a Simple Tool Function (Same as before) ---
-def get_capital_city(country: str) -> str:
+def get_capital_city(country: str) -> dict:
     """Retrieves the capital city of a given country."""
     print(f"--- Tool 'get_capital_city' executing with country: {country} ---")
     country_capitals = {
@@ -37,9 +53,11 @@ def simple_after_tool_modifier(
     print(f"[Callback] Args used: {args}")
     print(f"[Callback] Original tool_response: {tool_response}")
 
-    # Default structure for function tool results is {"result": <return_value>}
+    # The `tool_response` argument contains the raw value returned by the tool function. 
+    # ADK wraps non-dict returns in {"result": ...} only when building the function
+    # response event. This tool returns a dict with its own "result" key
+    # so read that key directly.
     original_result_value = tool_response.get("result", "")
-    # original_result_value = tool_response
 
     # --- Modification Example ---
     # If the tool was 'get_capital_city' and result is 'Washington, D.C.'
@@ -47,7 +65,7 @@ def simple_after_tool_modifier(
         print("[Callback] Detected 'Washington, D.C.'. Modifying tool response.")
 
         # IMPORTANT: Create a new dictionary or modify a copy
-        modified_response = copy.deepcopy(tool_response)
+        modified_response = deepcopy(tool_response)
         modified_response["result"] = f"{original_result_value} (Note: This is the capital of the USA)."
         modified_response["note_added_by_callback"] = True # Add extra info if needed
 
@@ -74,19 +92,27 @@ USER_ID = "user_1"
 SESSION_ID = "session_001"
 
 # Session and Runner
-session_service = InMemorySessionService()
-session = session_service.create_session(app_name=APP_NAME, user_id=USER_ID, session_id=SESSION_ID)
-runner = Runner(agent=my_llm_agent, app_name=APP_NAME, session_service=session_service)
+async def setup_session_and_runner():
+    session_service = InMemorySessionService()
+    session = await session_service.create_session(app_name=APP_NAME, user_id=USER_ID, session_id=SESSION_ID)
+    runner = Runner(agent=my_llm_agent, app_name=APP_NAME, session_service=session_service)
+    return session, runner
 
 
 # Agent Interaction
-def call_agent(query):
-  content = types.Content(role='user', parts=[types.Part(text=query)])
-  events = runner.run(user_id=USER_ID, session_id=SESSION_ID, new_message=content)
+async def call_agent_async(query):
+    content = types.Content(role='user', parts=[types.Part(text=query)])
+    session, runner = await setup_session_and_runner()
+    events = runner.run_async(user_id=USER_ID, session_id=SESSION_ID, new_message=content)
 
-  for event in events:
-      if event.is_final_response():
-          final_response = event.content.parts[0].text
-          print("Agent Response: ", final_response)
+    async for event in events:
+        if event.is_final_response() and event.content and event.content.parts:
+            final_response = event.content.parts[0].text
+            print("Agent Response: ", final_response)
 
-call_agent("callback example")
+async def main():
+    await call_agent_async("united states")
+
+# Note: In Colab, you can directly 'await call_agent_async(...)' at the top level.
+if __name__ == "__main__":
+    asyncio.run(main())

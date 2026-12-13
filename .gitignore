@@ -65,6 +65,9 @@ db.sqlite3-journal
 instance/
 .webassets-cache
 
+#Gemini Stuff
+gemini.md
+
 # Scrapy stuff:
 .scrapy
 
@@ -134,6 +137,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+***/.env
 
 # Spyder project settings
 .spyderproject
@@ -163,12 +167,39 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
+# Typescript
+**/node_modules/
+**/package-lock.json
+
 # Mac Finder files
 .DS_Store
 
 # mkdocs documentation
 docs/site
 
+# Utilities for local development
+.gemini/
+.scripts/
+.tmp/
+
 # hugo
 /site/public
 .hugo_build.lock
+
+# VS Code Personal Settings
+.vscode/settings.json
+
+# Claude Code
+.claude
+
+
+# Bash files
+***/*.sh
+
+# Ignore a local build but keep the directory
+/site/*
+!/site/.gitkeep
+
+# Compiled Go example binaries (accidentally committed build artifacts)
+/examples/go/index
+/examples/go/main
